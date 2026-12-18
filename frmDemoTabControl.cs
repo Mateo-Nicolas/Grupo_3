@@ -20,32 +20,47 @@ namespace DemoTabControl
         {
             cmbMateria.Items.Add("Programación Visual");
             cmbMateria.Items.Add("Base de Datos");
-            cmbMateria.Items.Add("Ingeniería de Software");
-            cmbMateria.Items.Add("Redes de Computadores");
+ 
+
+
+
         }
 
         private void btnSiguiente1_Click(object sender, EventArgs e)
         {
             tabAsistente.SelectedIndex = 1;
+
         }
 
         private void btnAnterior2_Click(object sender, EventArgs e)
         {
+
             tabAsistente.SelectedIndex = 0;
         }
 
         private void btnSiguiente2_Click(object sender, EventArgs e)
         {
             tabAsistente.SelectedIndex = 2;
+
         }
 
         private void btnAnterior3_Click(object sender, EventArgs e)
         {
+
             tabAsistente.SelectedIndex = tabAsistente.SelectedIndex - 1;
         }
 
         private void tabAsistente_Selecting(object sender, TabControlCancelEventArgs e)
         {
+          
+            
+            
+            
+            
+            
+            
+            
+            
             if (e.TabPageIndex > 0 &&
                 (string.IsNullOrWhiteSpace(txtNombre.Text) || string.IsNullOrWhiteSpace(txtCorreo.Text)))
             {
@@ -54,12 +69,26 @@ namespace DemoTabControl
                 return;
             }
 
+
+
+
+
+
             if (e.TabPageIndex > tabAsistente.TabPages.IndexOf(tpCurso) && cmbMateria.SelectedIndex == -1)
             {
                 MessageBox.Show("Seleccione una materia antes de continuar.");
                 e.Cancel = true;
             }
         }
+
+
+
+
+
+
+
+
+
 
         private void chkBeca_CheckedChanged(object sender, EventArgs e)
         {
@@ -69,6 +98,8 @@ namespace DemoTabControl
                 tpBeca.Name = "tpBeca";
                 tpBeca.Text = "Beca";
                 tpBeca.UseVisualStyleBackColor = true;
+
+
 
                 Label lblMotivoBeca = new Label();
                 lblMotivoBeca.AutoSize = true;
@@ -88,6 +119,8 @@ namespace DemoTabControl
             }
             else
             {
+
+
                 tabAsistente.TabPages.Remove(tpBeca);
             }
         }
